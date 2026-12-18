@@ -2,7 +2,7 @@
 
 **TokenTrim** is a free, zero-login LLM API cost audit web app built for engineering leads and startup founders who picked a flagship model at launch and never revisited their bill. Visitors describe their workloads in plain English (or via manual editor / usage CSV import) and receive a deterministic breakdown of savings from model downgrades, prompt caching, 24h batch pricing, smart complexity routing, and Meterline's 20% committed-use discount—complete with a PII-stripped shareable `/r/[slug]` report and dynamic Open Graph card.
 
-**Live Deployed URL:** _Pending Vercel deployment (will update upon deploy)_
+**Live Deployed URL:** https://tokentrim-bay.vercel.app
 
 ## Screenshots & Demo Video
 - **Demo video (60–90s walkthrough):** _Pending recording after final deploy_

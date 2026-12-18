@@ -3,7 +3,7 @@
   if (!target) return;
 
   var script = document.currentScript;
-  var origin = "https://tokentrim.vercel.app";
+  var origin = "https://tokentrim-bay.vercel.app";
   if (script && script.src) {
     try {
       origin = new URL(script.src).origin;

@@ -8,7 +8,7 @@ Hey HN,
 
 Most teams pick a frontier model when launching an AI feature and never revisit it. Months later, their API bill is $8k/mo and 60% of it is ticket tagging or simple extraction running on flagship reasoning models without caching or batch pricing.
 
-I built **TokenTrim** (https://tokentrim.vercel.app) — a free, no-login audit calculator across OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Together (Llama), and Groq.
+I built **TokenTrim** (https://tokentrim-bay.vercel.app) — a free, no-login audit calculator across OpenAI, Anthropic, Gemini, Mistral, DeepSeek, Together (Llama), and Groq.
 
 A few engineering choices we cared about:
 1. **AI only for intake, never for math:** You can describe your workload in plain English ("40k support chats + 200k nightly ticket tags"), review every inferred token count, and then deterministic TypeScript computes the bill.
@@ -34,4 +34,4 @@ TokenTrim uses AI *only* to extract structured JSON for you to review—then 100
 - **Cache TTL breakeven:** Sparse traffic on 5-min TTLs can lose money on 1.25x writes—we catch it.
 - **Shareable `/r/` links:** Strip email/company, generate a crisp OG savings card for your CTO/CFO.
 
-4/ Try it free (or load a 1-click preset in 3 seconds): https://tokentrim.vercel.app
+4/ Try it free (or load a 1-click preset in 3 seconds): https://tokentrim-bay.vercel.app

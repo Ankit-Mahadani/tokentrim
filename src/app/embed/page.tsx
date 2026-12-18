@@ -9,7 +9,7 @@ export default function EmbedDocsPage() {
   const [copied, setCopied] = useState(false);
 
   const snippet = `<div id="tokentrim-widget"></div>
-<script src="https://tokentrim.vercel.app/widget.js" async></script>`;
+<script src="https://tokentrim-bay.vercel.app/widget.js" async></script>`;
 
   async function copySnippet() {
     try {
