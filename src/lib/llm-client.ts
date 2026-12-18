@@ -1,5 +1,6 @@
 import { INTAKE_SYSTEM_PROMPT, parseAndValidateIntakeResponse } from "./intake";
 import type { WorkloadLine } from "./schemas";
+import { getSiteUrl } from "./site-url";
 import { reconcileDailyLlmSpend, reserveDailyLlmSpend } from "./store";
 
 export type LlmProviderChoice =
@@ -168,7 +169,7 @@ async function executeWithConfiguredProvider(
       userPrompt,
       maxTokens,
       extraHeaders: {
-        "HTTP-Referer": process.env.NEXT_PUBLIC_SITE_URL || "https://tokentrim.vercel.app",
+        "HTTP-Referer": getSiteUrl(),
         "X-Title": "TokenTrim by Meterline",
       },
     });

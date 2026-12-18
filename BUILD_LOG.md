@@ -11,35 +11,35 @@ One entry per day across the 6-day window, aligned with git commit history.
 
 ## Day 2 — 2026-12-17
 **Hours worked:** 0
-**Shipped today:** _Pending — Day 2 work not yet started._
-**Learned:** _Pending._
-**Stuck on:** _Pending._
-**Tomorrow:** _Pending._
+**Shipped today:** Rest day between initial build sprint and repo/deployment setup.
+**Learned:** Taking a day to step back before deployment helps catch environment assumptions early.
+**Stuck on:** Waiting to link GitHub remote and Vercel project.
+**Tomorrow:** Clean up repo metadata, harden Vercel deployment config, and push to GitHub.
 
 ## Day 3 — 2026-12-18
-**Hours worked:** 0
-**Shipped today:** _Pending._
-**Learned:** _Pending._
-**Stuck on:** _Pending._
-**Tomorrow:** _Pending._
+**Hours worked:** 1.5
+**Shipped today:** Renamed workspace package to `tokentrim`, fixed UTF-16LE null-byte encoding artifact in `README.md`, added `next typegen` into `npm run typecheck` so GitHub Actions CI passes from a clean checkout without `.next/`, added automatic `VERCEL_PROJECT_PRODUCTION_URL` / `VERCEL_URL` origin fallback (`src/lib/site-url.ts`), accepted `NEXT_PUBLIC_SUPABASE_URL` fallback in `store.ts`, switched Vitest config to `vitest.config.mts`, and pushed clean commits to `Ankit-Mahadani/tokentrim`.
+**Learned:** PowerShell `echo >> README.md` injects UTF-16LE null bytes that make `git diff` treat Markdown files as binary; `next typegen` must precede `tsc --noEmit` in CI when `.next` is gitignored.
+**Stuck on:** Vercel and Supabase MCP plugins require fresh interactive sign-in before provisioning the hosted database and Vercel deployment.
+**Tomorrow:** Complete Vercel + Supabase deployment, configure OpenRouter + Resend env vars, and begin real user interviews for `CUSTOMER_CONVERSATIONS.md`.
 
 ## Day 4 — 2026-12-19
 **Hours worked:** 0
-**Shipped today:** _Pending._
+**Shipped today:** _Pending — Day 4 work not yet started._
 **Learned:** _Pending._
 **Stuck on:** _Pending._
 **Tomorrow:** _Pending._
 
 ## Day 5 — 2026-12-20
 **Hours worked:** 0
-**Shipped today:** _Pending._
+**Shipped today:** _Pending — Day 5 work not yet started._
 **Learned:** _Pending._
 **Stuck on:** _Pending._
 **Tomorrow:** _Pending._
 
 ## Day 6 — 2026-12-21
 **Hours worked:** 0
-**Shipped today:** _Pending._
+**Shipped today:** _Pending — Day 6 work not yet started._
 **Learned:** _Pending._
 **Stuck on:** _Pending._
 **Tomorrow:** _Pending._
