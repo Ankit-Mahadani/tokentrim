@@ -61,7 +61,7 @@ export function LeverWaterfallChart({
   return (
     <section
       aria-labelledby="lever-chart-heading"
-      className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs"
+      className="rounded-3xl border border-slate-200/80 bg-white p-5 sm:p-6 shadow-xs"
     >
       <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
         <div>

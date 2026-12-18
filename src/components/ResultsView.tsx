@@ -156,58 +156,73 @@ export function ResultsView({
       {/* Headline Numbers */}
       <section
         aria-label="Cost optimization headline summary"
-        className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+        className="space-y-3"
       >
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
-          <p className="text-xs font-medium uppercase tracking-wide text-slate-500">
-            Current Monthly Spend
-          </p>
-          <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900 font-mono tabular-nums">
-            {fmtUsd(totals.currentMonthlySpend)}
-            <span className="text-sm font-normal text-slate-500">/mo</span>
-          </p>
-          <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
-            {fmtUsd(totals.currentMonthlySpend * 12)}/yr baseline
-          </p>
+        <div className="flex items-center justify-between">
+          <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+            Section 2 · Cost Audit Summary
+          </span>
+          <span className="text-xs text-slate-500">
+            Verified Dec 2026 official rate cards
+          </span>
         </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-3xl border border-slate-200/80 bg-white p-5 shadow-xs">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Current Monthly Spend
+            </p>
+            <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900 font-mono tabular-nums">
+              {fmtUsd(totals.currentMonthlySpend)}
+              <span className="text-sm font-normal text-slate-500">/mo</span>
+            </p>
+            <p className="mt-1 text-xs text-slate-500 font-mono tabular-nums">
+              {fmtUsd(totals.currentMonthlySpend * 12)}/yr baseline
+            </p>
+          </div>
 
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-5 shadow-xs">
-          <p className="text-xs font-medium uppercase tracking-wide text-emerald-800">
-            Optimized Monthly Spend
-          </p>
-          <p className="mt-2 text-3xl font-bold tracking-tight text-emerald-700 font-mono tabular-nums">
-            {fmtUsd(totals.optimizedMonthlySpend)}
-            <span className="text-sm font-normal text-emerald-600">/mo</span>
-          </p>
-          <p className="mt-1 text-xs text-emerald-700 font-medium">
-            {totals.savingsPercent}% lower via self-serve levers
-          </p>
-        </div>
+          <div className="rounded-3xl border border-emerald-200 bg-emerald-50/50 p-5 shadow-xs">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold uppercase tracking-wide text-emerald-800">
+                Optimized Spend
+              </p>
+              <span className="rounded-full bg-lime-300/80 px-2 py-0.5 text-[11px] font-bold text-slate-900">
+                -{totals.savingsPercent}%
+              </span>
+            </div>
+            <p className="mt-2 text-3xl font-bold tracking-tight text-emerald-700 font-mono tabular-nums">
+              {fmtUsd(totals.optimizedMonthlySpend)}
+              <span className="text-sm font-normal text-emerald-600">/mo</span>
+            </p>
+            <p className="mt-1 text-xs text-emerald-700 font-medium">
+              Self-serve optimizations
+            </p>
+          </div>
 
-        <div className="rounded-2xl border border-slate-900 bg-slate-900 p-5 text-white shadow-xs">
-          <p className="text-xs font-medium uppercase tracking-wide text-emerald-300">
-            Annual Self-Serve Savings
-          </p>
-          <p className="mt-2 text-3xl font-bold tracking-tight font-mono tabular-nums">
-            {fmtUsd(totals.annualSavings)}
-            <span className="text-sm font-normal text-slate-300">/yr</span>
-          </p>
-          <p className="mt-1 text-xs text-slate-300 font-mono tabular-nums">
-            {fmtUsd(totals.monthlySavings)}/mo saved immediately
-          </p>
-        </div>
+          <div className="rounded-3xl border border-slate-900 bg-slate-900 p-5 text-white shadow-xs">
+            <p className="text-xs font-semibold uppercase tracking-wide text-lime-300">
+              Annual Self-Serve Savings
+            </p>
+            <p className="mt-2 text-3xl font-bold tracking-tight font-mono tabular-nums">
+              {fmtUsd(totals.annualSavings)}
+              <span className="text-sm font-normal text-slate-300">/yr</span>
+            </p>
+            <p className="mt-1 text-xs text-slate-300 font-mono tabular-nums">
+              {fmtUsd(totals.monthlySavings)}/mo saved immediately
+            </p>
+          </div>
 
-        <div className="rounded-2xl border border-indigo-200 bg-indigo-50/50 p-5 shadow-xs">
-          <p className="text-xs font-medium uppercase tracking-wide text-indigo-900">
-            With Meterline (-20% Committed)
-          </p>
-          <p className="mt-2 text-3xl font-bold tracking-tight text-indigo-700 font-mono tabular-nums">
-            {fmtUsd(totals.totalWithMeterlineAnnualSavings)}
-            <span className="text-sm font-normal text-indigo-600">/yr saved</span>
-          </p>
-          <p className="mt-1 text-xs text-indigo-800 font-mono tabular-nums">
-            Net bill: {fmtUsd(totals.withMeterlineMonthlySpend)}/mo
-          </p>
+          <div className="rounded-3xl border border-sky-200 bg-gradient-to-br from-sky-50 to-lime-50 p-5 shadow-xs">
+            <p className="text-xs font-semibold uppercase tracking-wide text-slate-800">
+              With Meterline (-20%)
+            </p>
+            <p className="mt-2 text-3xl font-bold tracking-tight text-slate-950 font-mono tabular-nums">
+              {fmtUsd(totals.totalWithMeterlineAnnualSavings)}
+              <span className="text-sm font-normal text-slate-600">/yr saved</span>
+            </p>
+            <p className="mt-1 text-xs text-slate-700 font-mono tabular-nums">
+              Net bill: {fmtUsd(totals.withMeterlineMonthlySpend)}/mo
+            </p>
+          </div>
         </div>
       </section>
 

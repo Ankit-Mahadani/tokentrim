@@ -337,57 +337,107 @@ export function TokenTrimApp() {
   return (
     <div className="space-y-12 pb-16">
       {/* Hero Section */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:py-14">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800">
-              Free · Zero login · Deterministic pricing across 7 providers
+      <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
+        <div className="rounded-3xl border border-slate-200/80 bg-white p-6 sm:p-10 shadow-xs">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-lime-300 bg-lime-100/80 px-3 py-1 text-xs font-semibold text-slate-900">
+                <span className="h-2 w-2 rounded-full bg-emerald-600" aria-hidden="true" />
+                Free · Zero login · Deterministic pricing across 7 providers
+              </div>
+              <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
+                Stop paying frontier prices for classifier prompts.
+              </h1>
+              <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+                Audit your LLM API spend in 30 seconds across 7 providers — uncover model downgrades, caching, batching, and routing savings with zero login.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <a
+                  href="#calculator"
+                  className="inline-flex items-center gap-2 rounded-full bg-slate-900 px-6 py-3 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
+                >
+                  Audit My LLM Spend
+                  <ArrowRight className="h-4 w-4 text-lime-300" aria-hidden="true" />
+                </a>
+                <a
+                  href="#presets"
+                  className="rounded-full border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors"
+                >
+                  Try a 1-Click Preset
+                </a>
+              </div>
             </div>
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-950 sm:text-5xl">
-              Stop paying frontier prices for classifier prompts.
-            </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
-              Audit your LLM API spend in 30 seconds across 7 providers — uncover model downgrades, caching, batching, and routing savings with zero login.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href="#calculator"
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-5 py-3 text-sm font-semibold text-white hover:bg-slate-800 transition-colors"
-              >
-                Audit My LLM Spend
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
-              <span className="text-xs text-slate-500">
-                Or click a real-world preset below to inspect instant math:
-              </span>
+
+            {/* Visual 3-Step Flow Card */}
+            <div className="lg:col-span-5 rounded-2xl border border-sky-100 bg-gradient-to-br from-sky-50 via-white to-lime-50/70 p-5 space-y-3">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                How TokenTrim Works
+              </div>
+              <div className="space-y-2.5">
+                <div className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white p-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-lime-300">
+                    1
+                  </span>
+                  <div>
+                    <div className="text-xs font-bold text-slate-900">Describe or Import</div>
+                    <div className="text-[11px] text-slate-600">Plain English, manual form, or OpenAI/Anthropic CSV.</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white p-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-900 text-xs font-bold text-lime-300">
+                    2
+                  </span>
+                  <div>
+                    <div className="text-xs font-bold text-slate-900">Review Inferred Tokens</div>
+                    <div className="text-[11px] text-slate-600">Edit any AI-estimated counts before math runs.</div>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 rounded-xl border border-lime-300 bg-lime-100/60 p-3">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-xs font-bold text-white">
+                    3
+                  </span>
+                  <div>
+                    <div className="text-xs font-bold text-slate-900">Deterministic Savings</div>
+                    <div className="text-[11px] text-slate-700">Zero double-counting + shareable `/r/` report card.</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
           {/* 1-Click Presets */}
-          <div className="mt-8 grid gap-3 sm:grid-cols-3">
-            {WORKLOAD_PRESETS.map((preset) => (
-              <button
-                key={preset.id}
-                type="button"
-                onClick={() => applyPreset(preset.lines)}
-                className="group rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-left hover:border-indigo-300 hover:bg-indigo-50/40 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-600"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-indigo-700">
-                    {preset.badge}
-                  </span>
-                  <span className="text-xs font-medium text-slate-500 group-hover:text-indigo-700">
-                    Load →
-                  </span>
-                </div>
-                <div className="mt-1.5 text-sm font-bold text-slate-900">
-                  {preset.title}
-                </div>
-                <p className="mt-1 text-xs text-slate-600 leading-relaxed">
-                  {preset.subtitle}
-                </p>
-              </button>
-            ))}
+          <div id="presets" className="mt-8 border-t border-slate-100 pt-6">
+            <div className="mb-3 flex items-center justify-between">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Section 0 · Instant 1-Click Presets
+              </span>
+              <span className="text-xs text-slate-500">Load real-world workloads in 1 click</span>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {WORKLOAD_PRESETS.map((preset) => (
+                <button
+                  key={preset.id}
+                  type="button"
+                  onClick={() => applyPreset(preset.lines)}
+                  className="group rounded-2xl border border-slate-200 bg-slate-50/70 p-4 text-left hover:border-lime-400 hover:bg-lime-50/40 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-900"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded-full bg-white border border-slate-200 px-2.5 py-0.5 text-[11px] font-semibold text-slate-800">
+                      {preset.badge}
+                    </span>
+                    <span className="text-xs font-semibold text-slate-500 group-hover:text-slate-950">
+                      Load →
+                    </span>
+                  </div>
+                  <div className="mt-2 text-sm font-bold text-slate-900">
+                    {preset.title}
+                  </div>
+                  <p className="mt-1 text-xs text-slate-600 leading-relaxed">
+                    {preset.subtitle}
+                  </p>
+                </button>
+              ))}
+            </div>
           </div>
         </div>
       </section>
