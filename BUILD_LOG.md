@@ -24,11 +24,11 @@ One entry per day across the 6-day window, aligned with git commit history.
 **Tomorrow:** Complete Vercel + Supabase deployment, configure OpenRouter + Resend env vars, and begin real user interviews for `CUSTOMER_CONVERSATIONS.md`.
 
 ## Day 4 — 2026-12-19
-**Hours worked:** 0
-**Shipped today:** _Pending — Day 4 work not yet started._
-**Learned:** _Pending._
-**Stuck on:** _Pending._
-**Tomorrow:** _Pending._
+**Hours worked:** 1
+**Shipped today:** Linked all 4 production environment variables (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `OPENROUTER_API_KEY`, `RESEND_API_KEY`) to `tokentrim` on Vercel and verified `/api/health` returns all-green (`aiConfigured: true`, `dbConfigured: true`, `emailConfigured: true`); ran Lighthouse audit on `https://tokentrim-bay.vercel.app/` scoring **100 Performance, 95 Accessibility, 100 Best Practices, 100 SEO**.
+**Learned:** Vercel Shared Team Environment Variables must be explicitly linked to the project before production deployments can read them.
+**Stuck on:** Still need to complete the 3 real customer interviews for `CUSTOMER_CONVERSATIONS.md` and record the 60–90s demo video.
+**Tomorrow:** Conduct customer interviews, incorporate feedback into code/copy, and capture screenshots.
 
 ## Day 5 — 2026-12-20
 **Hours worked:** 0
